@@ -118,13 +118,6 @@ function M.create_multiline_buffer(title, callback, height)
   -- Start in insert mode
   vim.cmd('startinsert')
 
-  local function on_submit()
-    local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
-    local content = table.concat(lines, '\n')
-    M.close_buffer()
-    callback(content)
-  end
-
   local function close_buffer()
     if vim.api.nvim_win_is_valid(win) then
       vim.api.nvim_win_close(win, true)
@@ -133,6 +126,14 @@ function M.create_multiline_buffer(title, callback, height)
       vim.api.nvim_buf_delete(buf, { force = true })
     end
   end
+
+  local function on_submit()
+    local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+    local content = table.concat(lines, '\n')
+    close_buffer()
+    callback(content)
+  end
+
 
   -- Map <LocalLeader><CR> to submit
   local leader = vim.g.maplocalleader or '\\'

@@ -41,7 +41,18 @@ function M.build_url(opts)
     if type(opts.hashtags) == 'table' then
       hashtags_str = table.concat(opts.hashtags, ',')
     else
-      hashtags_str = opts.hashtags
+      local split = vim.split(opts.hashtags, ',', { plain = true })
+      local refined_split = {}
+      for _, value in ipairs(split) do
+        if value then
+          table.insert(refined_split, vim.trim(value))
+        end
+      end
+      if refined_split then
+        hashtags_str = table.concat(refined_split, ',')
+      else
+        print('waring: table refined split was empty')
+      end
     end
     if hashtags_str ~= '' then
       url = url .. '&hashtags=' .. uri_encode(trim(hashtags_str))
