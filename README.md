@@ -14,6 +14,52 @@ do not really want you to use it).
 ![example json file](./screenshots/json-file.png)
 ![example dialog](./screenshots/dialog.png)
 
+## Installation
+
+### Using lazy.nvim
+
+Add the following to your lazy.nvim configuration:
+
+```lua
+{
+  "nkxxll/tweet-it.nvim",
+  config = function()
+    require("tweet-it").setup({
+      -- optional configuration here
+    })
+  end,
+}
+```
+
+Or with minimal setup:
+
+```lua
+{
+  "nkxxll/tweet-it.nvim",
+  lazy = false,
+  opts = {}
+}
+```
+
+You have to call setup to load the plugin...
+
+### Keymaps
+
+```lua
+{
+	"nkxxll/tweet-it.nvim",
+	lazy = true,
+	config = function()
+		local ti = require("tweet-it")
+		ti.setup()
+	end,
+	keys = {
+	  { "<leader>tt", "<cmd>Tweetit<cr>", desc = "Write a tweet" },
+	  { "<leader>tF", "<cmd>Tweetitfile<cr>", desc = "Write a tweet from a file" },
+	}
+}
+```
+
 ## Ways to post
 
 - `:Tweetit` opens a dialog that lets you fill in the necessary fields for a
@@ -72,3 +118,7 @@ this is some text
 ## text
 second
 ```
+
+## Contributions
+
+Most of the code in this plugin was written with AI assistance. If you spot any stylistic or functional issues, you're very welcome to fix them and submit a PR. This is a great project for anyone looking to make their first contribution to a NeoVim plugin.
